@@ -1,0 +1,377 @@
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+#spwob-wrap *,#spwob-wrap *::before,#spwob-wrap *::after{box-sizing:border-box;margin:0;padding:0}
+#spwob-wrap{
+  --red:#C0181A;--red-glow:rgba(192,24,26,0.15);
+  --bg:#0c0c0c;--surface:#151515;--surface2:#1c1c1c;--surface3:#232323;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --text:#f0f0f0;--muted:#777;--muted2:#444;
+  --font-d:'Barlow Condensed',sans-serif;--font-b:'Barlow',sans-serif;
+  background:var(--bg);color:var(--text);font-family:var(--font-b);
+  width:100%;min-height:100vh;
+}
+#spwob-header{
+  display:flex;align-items:center;justify-content:space-between;padding:14px 36px;
+  background:var(--surface);border-bottom:2.5px solid var(--red);
+  position:sticky;top:0;z-index:200;
+}
+#spwob-wrap .logo-wrap{display:flex;align-items:center;gap:18px}
+#spwob-wrap .logo-wrap img{height:48px;width:auto}
+#spwob-wrap .hd-div{width:2px;height:40px;background:var(--red);border-radius:1px}
+#spwob-wrap .hd-title{font-family:var(--font-d);font-size:26px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+#spwob-wrap .hd-sub{font-family:var(--font-d);font-size:12px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+#spwob-wrap .hd-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#spwob-wrap .live-badge{
+  display:inline-flex;align-items:center;gap:7px;background:var(--red-glow);border:1px solid var(--red);
+  border-radius:4px;padding:4px 11px;font-family:var(--font-d);font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:#ff6668;
+}
+#spwob-wrap .live-dot{width:7px;height:7px;background:#ff6668;border-radius:50%;animation:spwob-pulse 1.4s infinite}
+@keyframes spwob-pulse{0%,100%{opacity:1}50%{opacity:.25}}
+#spwob-wrap .clock{font-family:var(--font-d);font-size:20px;font-weight:600;letter-spacing:.05em}
+#spwob-wrap .as-of{font-family:var(--font-d);font-size:11px;color:var(--muted);letter-spacing:.08em}
+#spwob-stats{
+  display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--border);
+  padding:0 36px;background:var(--surface);
+}
+#spwob-wrap .stat-chip{
+  display:flex;align-items:center;gap:10px;padding:10px 22px 10px 0;margin-right:22px;
+  border-right:1px solid var(--border);font-family:var(--font-d);white-space:nowrap;
+}
+#spwob-wrap .stat-chip:last-child{border-right:none}
+#spwob-wrap .stat-dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+#spwob-wrap .stat-count{font-size:22px;font-weight:800;line-height:1}
+#spwob-wrap .stat-label{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+#spwob-wrap .section-hd{
+  display:flex;align-items:center;gap:12px;padding:20px 36px 8px;
+  position:sticky;top:76px;z-index:100;
+  background:linear-gradient(var(--bg) 80%,transparent);
+}
+#spwob-wrap .section-bar{width:4px;height:28px;border-radius:2px;flex-shrink:0}
+#spwob-wrap .section-title{font-family:var(--font-d);font-size:20px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+#spwob-wrap .section-count{
+  font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--muted);
+  letter-spacing:.06em;border:1px solid var(--border);padding:2px 10px;border-radius:3px;
+}
+#spwob-wrap .wo-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:10px;padding:4px 36px 20px;
+}
+#spwob-wrap .wo-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:7px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:9px;
+  position:relative;overflow:hidden;border-left-width:3px;border-left-style:solid;
+}
+#spwob-wrap .wo-card:hover{border-color:var(--border2)}
+#spwob-wrap .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#spwob-wrap .job-num{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+#spwob-wrap .status-pill{
+  font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap;flex-shrink:0;border:1px solid;
+}
+#spwob-wrap .card-title{font-family:var(--font-d);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.25;color:var(--text)}
+#spwob-wrap .progress-wrap{display:flex;flex-direction:column;gap:4px}
+#spwob-wrap .progress-top{display:flex;justify-content:space-between;align-items:baseline}
+#spwob-wrap .progress-label{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#spwob-wrap .progress-pct{font-family:var(--font-d);font-size:17px;font-weight:800}
+#spwob-wrap .progress-track{height:5px;background:var(--surface3);border-radius:3px;overflow:hidden}
+#spwob-wrap .progress-fill{height:100%;border-radius:3px}
+#spwob-wrap .card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);padding-top:9px;margin-top:2px;
+}
+#spwob-wrap .del-label{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#spwob-wrap .del-date{font-family:var(--font-d);font-size:15px;font-weight:700;letter-spacing:.03em}
+#spwob-wrap .del-date.overdue{color:#ff5557}
+#spwob-wrap .del-date.soon{color:#e8a020}
+#spwob-wrap .del-date.ok{color:var(--text)}
+#spwob-wrap .del-date.nodate{color:var(--muted);font-size:13px;font-style:italic}
+#spwob-wrap .pm-badge{
+  font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--surface2);color:var(--muted);padding:3px 9px;border-radius:3px;border:1px solid var(--border);
+}
+#spwob-loading{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:40vh;gap:16px;font-family:var(--font-d);color:var(--muted);
+  letter-spacing:.1em;text-transform:uppercase;
+}
+#spwob-wrap .spwob-spinner{
+  width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--red);
+  border-radius:50%;animation:spwob-spin 0.8s linear infinite;
+}
+@keyframes spwob-spin{to{transform:rotate(360deg)}}
+#spwob-error{
+  display:none;margin:40px 36px;padding:18px 22px;
+  background:#1a0505;border:1px solid var(--red);border-radius:7px;
+  font-family:var(--font-d);color:#ff8880;letter-spacing:.05em;line-height:1.8;
+}
+#spwob-refresh{
+  display:none;align-items:center;justify-content:flex-end;gap:12px;
+  padding:6px 36px;background:var(--surface);border-bottom:1px solid var(--border);
+  font-family:var(--font-d);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;
+}
+#spwob-wrap .refresh-btn{
+  background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+  font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:4px 14px;border-radius:3px;cursor:pointer;
+}
+#spwob-wrap .refresh-btn:hover{background:var(--surface3)}
+#spwob-footer{
+  text-align:center;padding:14px;border-top:1px solid var(--border);
+  font-family:var(--font-d);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted2);
+}
+#spwob-footer span{color:var(--red)}
+</style>
+
+<div id="spwob-wrap">
+  <div id="spwob-header">
+    <div class="logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Spur Industrial">
+      <div class="hd-div"></div>
+      <div>
+        <div class="hd-title">Work Order Board</div>
+        <div class="hd-sub">Spur Industrial Fabrication</div>
+      </div>
+    </div>
+    <div class="hd-right">
+      <div class="live-badge"><span class="live-dot"></span>Live</div>
+      <div class="clock" id="spwob-clock">—</div>
+      <div class="as-of" id="spwob-asof">Connecting…</div>
+    </div>
+  </div>
+  <div id="spwob-refresh">
+    <span id="spwob-countdown">Refreshes in 5:00</span>
+    <button class="refresh-btn" id="spwob-refresh-btn">↻ Refresh Now</button>
+  </div>
+  <div id="spwob-stats"></div>
+  <div id="spwob-loading"><div class="spwob-spinner"></div><div>Loading work orders…</div></div>
+  <div id="spwob-error"></div>
+  <div id="spwob-board"></div>
+  <div id="spwob-footer">Spur Industrial &nbsp;·&nbsp; <span>Work Order Board</span> &nbsp;·&nbsp; Auto-refreshes every 5 minutes</div>
+</div>
+
+<script>
+(function(){
+
+// ── CONFIG ────────────────────────────────────────────────────
+// SharePoint site URL and list name
+var SITE_URL = 'https://spurindustrialllc.sharepoint.com/sites/fabrication';
+var LIST_NAME = 'WorkOrderBoard';
+// Fetch all items (up to 5000)
+var API_URL = SITE_URL + "/_api/web/lists/getbytitle('" + LIST_NAME + "')/items?$select=Title,Job,Description,Status,TargetDelivery,Progress,PM&$top=5000&$orderby=Id+asc";
+
+// ── STATUS CONFIG ─────────────────────────────────────────────
+var SC = {
+  "DRAWINGS WITH DRAFTING":            { color:"#a78bda", label:"Drawings w/ Drafting",      order:1  },
+  "DRAWINGS NOT REVIEWED":             { color:"#f4a7b9", label:"Drawings Not Reviewed",      order:2  },
+  "DRAWINGS IN REVIEW":                { color:"#f9b8c4", label:"Drawings In Review",         order:3  },
+  "NOT STARTED - WAITING ON MATERIAL": { color:"#f4b8a0", label:"Waiting on Material",        order:4  },
+  "NOT STARTED - NEEDS FAB PLAN":      { color:"#f4c2b0", label:"Needs Fab Plan",             order:5  },
+  "READY FOR FAB":                     { color:"#c0392b", label:"Ready for Fab",              order:6  },
+  "ON HOLD":                           { color:"#7d3c98", label:"On Hold",                    order:7  },
+  "FRONTIER":                          { color:"#9b59b6", label:"Frontier",                   order:8  },
+  "IN SHOP - PROCESSING":              { color:"#a8d08d", label:"In Shop – Processing",       order:9  },
+  "IN SHOP - FITUP/WELD":              { color:"#70ad47", label:"In Shop – Fitup/Weld",       order:10 },
+  "IN SHOP - ALL STAGES":              { color:"#a9d18e", label:"In Shop – All Stages",       order:11 },
+  "IN SHOP - COATING":                 { color:"#507e32", label:"In Shop – Coating",          order:12 },
+  "STAGED PRE COATING":                { color:"#b4d7e8", label:"Staged Pre Coating",         order:13 },
+  "SHIPPED TO COATING":                { color:"#f0d98c", label:"Shipped to Coating",         order:14 },
+  "SHIPPED TO VENDOR":                 { color:"#c9b1d9", label:"Shipped to Vendor",          order:15 },
+  "STAGED PRE DELIVERY":               { color:"#bdd7ee", label:"Staged Pre Delivery",        order:16 },
+  "ADD DELIVERED DATE":                { color:"#ffd966", label:"Add Delivered Date",         order:17 },
+  "DELIVERED":                         { color:"#c6efce", label:"Delivered",                  order:18 }
+};
+
+var LIGHT_COLORS = ["#f4a7b9","#f9b8c4","#f4b8a0","#f4c2b0","#a8d08d","#a9d18e",
+                    "#b4d7e8","#bdd7ee","#c6efce","#f0d98c","#ffd966","#c9b1d9"];
+var ORDER = Object.keys(SC).sort(function(a,b){ return SC[a].order - SC[b].order; });
+
+// ── DATE HELPERS ──────────────────────────────────────────────
+function parseDate(v) {
+  if (!v) return null;
+  // Excel serial number
+  if (!isNaN(+v) && +v > 1000 && +v < 100000) return new Date(Math.round((+v - 25569) * 86400000));
+  // ISO or regular date string
+  var d = new Date(v);
+  return isNaN(d.getTime()) ? null : d;
+}
+function fmtDate(v) {
+  var d = parseDate(v);
+  if (!d) return null;
+  return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function dateCls(v) {
+  var d = parseDate(v);
+  if (!d) return 'nodate';
+  var diff = (d - Date.now()) / 86400000;
+  return diff < 0 ? 'overdue' : diff <= 7 ? 'soon' : 'ok';
+}
+function pColor(p) {
+  if (p >= 1)    return '#70ad47';
+  if (p >= 0.75) return '#2499e8';
+  if (p >= 0.4)  return '#e8a020';
+  return '#C0181A';
+}
+
+// ── CARD ──────────────────────────────────────────────────────
+function makeCard(j) {
+  var key = (j.status||'').trim().toUpperCase();
+  var cfg = SC[key] || { color:'#888', label: j.status||'Unknown' };
+  var ds  = fmtDate(j.delivery);
+  var dc  = ds ? dateCls(j.delivery) : 'nodate';
+  var isLight = LIGHT_COLORS.indexOf(cfg.color) >= 0;
+  var pillColor = isLight ? '#5a3e00' : cfg.color;
+  var prog = '';
+  if (j.progress !== null && j.progress !== undefined && j.progress !== '') {
+    var p = parseFloat(j.progress);
+    if (!isNaN(p)) {
+      if (p > 1) p = p / 100;
+      var pct = Math.round(p * 100);
+      var pc = pColor(p);
+      prog = '<div class="progress-wrap">' +
+        '<div class="progress-top"><div class="progress-label">Progress</div>' +
+        '<div class="progress-pct" style="color:' + pc + '">' + pct + '%</div></div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;background:' + pc + '"></div></div>' +
+      '</div>';
+    }
+  }
+  return '<div class="wo-card" style="border-left-color:' + cfg.color + ';border-color:' + cfg.color + '22;border-left-color:' + cfg.color + '">' +
+    '<div class="card-top">' +
+      '<div class="job-num">' + (j.job||'—') + '</div>' +
+      '<div class="status-pill" style="background:' + cfg.color + '33;color:' + pillColor + ';border-color:' + cfg.color + '66">' + cfg.label + '</div>' +
+    '</div>' +
+    '<div class="card-title">' + (j.title||'(No description)') + '</div>' +
+    prog +
+    '<div class="card-footer">' +
+      '<div><div class="del-label">Target Delivery</div>' +
+      '<div class="del-date ' + dc + '">' + (dc==='overdue'?'⚠ ':'') + (ds||'No date set') + '</div></div>' +
+      (j.pm ? '<div class="pm-badge">PM: ' + j.pm + '</div>' : '') +
+    '</div>' +
+  '</div>';
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function render(jobs) {
+  var counts = {};
+  jobs.forEach(function(j){
+    var s = (j.status||'').trim().toUpperCase();
+    counts[s] = (counts[s]||0) + 1;
+  });
+  document.getElementById('spwob-stats').innerHTML = ORDER.filter(function(k){ return counts[k]; }).map(function(k){
+    var c = SC[k].color;
+    return '<div class="stat-chip"><div class="stat-dot" style="background:' + c + '"></div>' +
+      '<div><div class="stat-count" style="color:' + c + '">' + counts[k] + '</div>' +
+      '<div class="stat-label">' + SC[k].label + '</div></div></div>';
+  }).join('');
+
+  function byDate(a,b){
+    var da=parseDate(a.delivery), db=parseDate(b.delivery);
+    if(!da&&!db) return 0; if(!da) return 1; if(!db) return -1; return da-db;
+  }
+  var html = '';
+  ORDER.forEach(function(key){
+    var grp = jobs.filter(function(j){ return (j.status||'').trim().toUpperCase()===key; }).sort(byDate);
+    if (!grp.length) return;
+    var cfg = SC[key];
+    html += '<div><div class="section-hd">' +
+      '<div class="section-bar" style="background:' + cfg.color + '"></div>' +
+      '<div class="section-title" style="color:' + cfg.color + '">' + cfg.label + '</div>' +
+      '<div class="section-count">' + grp.length + ' job' + (grp.length!==1?'s':'') + '</div>' +
+      '</div><div class="wo-grid">' + grp.map(makeCard).join('') + '</div></div>';
+  });
+  var unknown = jobs.filter(function(j){ return !SC[(j.status||'').trim().toUpperCase()]; });
+  if (unknown.length) {
+    html += '<div><div class="section-hd">' +
+      '<div class="section-bar" style="background:#888"></div>' +
+      '<div class="section-title" style="color:#888">Other</div>' +
+      '<div class="section-count">' + unknown.length + ' job' + (unknown.length!==1?'s':'') + '</div>' +
+      '</div><div class="wo-grid">' + unknown.map(makeCard).join('') + '</div></div>';
+  }
+  document.getElementById('spwob-board').innerHTML = html;
+}
+
+// ── FETCH FROM SHAREPOINT LIST ────────────────────────────────
+function loadData() {
+  document.getElementById('spwob-loading').style.display = 'flex';
+  document.getElementById('spwob-error').style.display = 'none';
+  document.getElementById('spwob-board').innerHTML = '';
+  document.getElementById('spwob-stats').innerHTML = '';
+
+  fetch(API_URL, {
+    credentials: 'same-origin',
+    headers: {
+      'Accept': 'application/json;odata=nometadata',
+      'Content-Type': 'application/json'
+    }
+  })
+  .then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' — ' + r.statusText);
+    return r.json();
+  })
+  .then(function(data){
+    var items = data.value || [];
+    if (!items.length) {
+      showError('The WorkOrderBoard list is empty. The Power Automate flow may still be running — try Refresh Now in a few minutes.');
+      return;
+    }
+    var jobs = items.map(function(item){
+      return {
+        job:      (item.Title || item.Job || '').toString().trim(),
+        title:    (item.Description || '').toString().trim(),
+        status:   (item.Status || '').toString().trim().toUpperCase(),
+        delivery: (item.TargetDelivery || '').toString().trim(),
+        progress: item.Progress,
+        pm:       (item.PM || '').toString().trim()
+      };
+    }).filter(function(j){ return j.status; });
+
+    document.getElementById('spwob-loading').style.display = 'none';
+    document.getElementById('spwob-refresh').style.display = 'flex';
+    var now = new Date().toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    document.getElementById('spwob-asof').textContent = 'Updated ' + now;
+    render(jobs);
+    startCountdown();
+  })
+  .catch(function(err){
+    showError(
+      '⚠ Could not load data from SharePoint.<br><br>' +
+      'Make sure you are signed into SharePoint in this browser.<br><br>' +
+      '<small>Error: ' + err.message + '</small>'
+    );
+  });
+}
+
+function showError(msg) {
+  document.getElementById('spwob-loading').style.display = 'none';
+  var el = document.getElementById('spwob-error');
+  el.style.display = 'block';
+  el.innerHTML = msg;
+}
+
+var _cdTimer = null, _secs = 300;
+function startCountdown() {
+  clearInterval(_cdTimer);
+  _secs = 300;
+  _cdTimer = setInterval(function(){
+    _secs--;
+    var m = Math.floor(_secs/60), s = _secs%60;
+    var el = document.getElementById('spwob-countdown');
+    if (el) el.textContent = 'Refreshes in ' + m + ':' + (s<10?'0':'') + s;
+    if (_secs <= 0) { clearInterval(_cdTimer); loadData(); }
+  }, 1000);
+}
+
+setInterval(function(){
+  var el = document.getElementById('spwob-clock');
+  if (el) el.textContent = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}, 1000);
+
+document.getElementById('spwob-refresh-btn').addEventListener('click', loadData);
+
+// Start
+loadData();
+
+})();
+</script>
